@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Component
+//@Component
 public class RandomDataLoader {
 //    inject the vector store dependency
     private final VectorStore vectorStore;
