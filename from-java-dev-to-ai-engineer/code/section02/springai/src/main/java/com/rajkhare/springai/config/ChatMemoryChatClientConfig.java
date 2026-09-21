@@ -41,7 +41,8 @@ public class ChatMemoryChatClientConfig {
     @Bean
     RetrievalAugmentationAdvisor retrievalAugmentationAdvisor(VectorStore vectorStore) {
         return RetrievalAugmentationAdvisor.builder().documentRetriever(
-                        VectorStoreDocumentRetriever.builder().vectorStore(vectorStore).topK(3).similarityThreshold(0.5).build()
+                        VectorStoreDocumentRetriever.builder().vectorStore(vectorStore)
+                                .topK(3).similarityThreshold(0.5).build()
                 ).build();
     }
 }
