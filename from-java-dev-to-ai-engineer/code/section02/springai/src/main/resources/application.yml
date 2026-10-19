@@ -1,0 +1,128 @@
+  # ============================================================
+  # SPRING AI CONFIGURATION
+  # ============================================================
+  spring:
+    ai:
+
+      # --------------------------------------------------------
+      # 1. CHAT MEMORY - JDBC
+      # --------------------------------------------------------
+      chat:
+        memory:
+          repository:
+            jdbc:
+              # Creates the JDBC chat-memory database schema
+              # automatically when the application starts.
+              initialize-schema: always
+
+      # --------------------------------------------------------
+      # 2. VECTOR STORE - QDRANT
+      # --------------------------------------------------------
+      vectorstore:
+        qdrant:
+          # Initializes the Qdrant collection/schema as configured
+          # by the Spring AI Qdrant integration.
+          initialize-schema: 'true'
+
+          # Port on which the Qdrant service is accessible.
+          port: '6334'
+
+          # Qdrant server hostname.
+          # localhost means Qdrant is running on this machine.
+          host: localhost
+
+          # Name of the collection where vector documents
+          # and their embeddings are stored.
+          collection-name: rajkhare
+
+      # --------------------------------------------------------
+      # 3. OPENAI CONFIGURATION
+      # --------------------------------------------------------
+      openai:
+        # Reads the API key from an environment variable instead
+        # of hardcoding the secret in this configuration file.
+        api-key: ${OPENAI_API_KEY}
+
+    # ----------------------------------------------------------
+    # 4. DOCKER COMPOSE
+    # ----------------------------------------------------------
+    docker:
+      compose:
+        stop:
+          # Runs the Docker Compose "down" command when Spring
+          # Boot stops its managed Compose services.
+          command: down
+
+    # ----------------------------------------------------------
+    # 5. APPLICATION INFORMATION
+    # ----------------------------------------------------------
+    application:
+      # Application name, useful for identification and logging.
+      name: spring-ai
+
+    # ----------------------------------------------------------
+    # 6. DATABASE CONFIGURATION - H2
+    # ----------------------------------------------------------
+    datasource:
+      # Database password.
+      password: '12345'
+
+      # JDBC driver used to connect to the H2 database.
+      driver-class-name: org.h2.Driver
+
+      # Database username.
+      username: madan
+
+      # File-based H2 database stored in the user's home directory.
+      # AUTO_SERVER=true allows supported connections from
+      # multiple processes to this file-based database.
+      url: jdbc:h2:file:~/chatmemory;AUTO_SERVER=true
+
+    # ----------------------------------------------------------
+    # 7. JPA / HIBERNATE
+    # ----------------------------------------------------------
+    jpa:
+      hibernate:
+        # Updates the database schema to reflect entity changes
+        # without recreating the entire database.
+        ddl-auto: update
+
+    # ----------------------------------------------------------
+    # 8. H2 DATABASE CONSOLE
+    # ----------------------------------------------------------
+    h2:
+      console:
+        # Enables the browser-based H2 database console.
+        enabled: 'true'
+
+  # ============================================================
+  # CUSTOM APPLICATION CONFIGURATION
+  # ============================================================
+
+  # Controls the custom token-usage auditing feature.
+  # Your application must read this property in its own code.
+  audit:
+    token-usage:
+      # Enables token-usage auditing when supported by the
+      # application's audit configuration.
+      enabled: 'true'
+
+  # ============================================================
+  # LOGGING CONFIGURATION
+  # ============================================================
+  logging:
+    pattern:
+      console: '%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15})
+      - %msg%n'
+
+    level:
+      org:
+        springframework:
+          ai:
+            chat:
+              client:
+                advisor: DEBUG
+                # Enables DEBUG-level logging for Spring AI's
+                # chat-client advisor package.
+                # Useful for investigating advisor execution
+                # and related chat-client behavior.
