@@ -1,0 +1,37 @@
+
+{
+  "mcpServers": {
+    "spring-ai-mcp": {
+      "command": "/Users/rajkhare/.sdkman/candidates/java/current/bin/java",
+      "args": [
+        "-jar",
+        "/Users/rajkhare/Raj/Udemy/AI/from-java-dev-to-ai-engineer/code/section07/mcpserverstdio/target/mcpserverstdio-0.0.1-SNAPSHOT.jar"
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/rajkhare/Raj/Udemy/AI/from-java-dev-to-ai-engineer/mcp"
+      ]
+    },
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e",
+        "GITHUB_HOST",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
+
